@@ -39,7 +39,7 @@ DEFAULT_PRESET = "default"
 def _key():
     k = os.environ.get("HEYGEN_API_KEY")
     if not k:
-        sys.exit("[heygen] 缺 HEYGEN_API_KEY 环境变量")
+        sys.exit("[heygen] 缺 HEYGEN_API_KEY 环境变量 / Missing HEYGEN_API_KEY environment variable")
     return k
 
 

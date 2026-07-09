@@ -7,3 +7,4 @@ Pillow
 boto3
 mysql-connector-python
 playwright
+faster-whisper

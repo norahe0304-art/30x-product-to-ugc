@@ -5,6 +5,7 @@ Usage:
     python3 ffmpeg_qc.py output.mp4
 """
 
+import argparse
 import json
 import os
 import subprocess
@@ -60,12 +61,25 @@ def detect_black_frames(path):
     return lines[:20]
 
 
+def parse_args():
+    parser = argparse.ArgumentParser(
+        description="Basic FFmpeg/ffprobe quality checks for rendered videos."
+    )
+    parser.add_argument(
+        "video_path",
+        nargs="?",
+        help="Path to the rendered video file to check",
+    )
+    return parser.parse_args()
+
+
 def main():
-    if len(sys.argv) < 2:
+    args = parse_args()
+    if not args.video_path:
         emit({"status": "failed", "error": "Usage: python3 ffmpeg_qc.py <video_path>"})
         sys.exit(2)
 
-    path = Path(sys.argv[1]).expanduser().resolve()
+    path = Path(args.video_path).expanduser().resolve()
     if not path.exists():
         emit({"status": "failed", "error": f"File not found: {path}"})
         sys.exit(2)
