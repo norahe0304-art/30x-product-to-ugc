@@ -49,8 +49,8 @@ Three proven rigs, one rotten one thrown away:
 | ~~heygen_client.py~~ | super-video-maker | ❌ 失修 (超时/不支持 talking_photo/端点过时) — NOT copied |
 
 **Casting is not fixed to one person.** The creator must look like the *product's* target
-customer, so the avatar is cast per product (see the casting law in the codex). Nora's own
-avatar (`a50fd58c…` + "Nora He" `e0f4221f…`) is one preset — great when the audience is hers —
+customer, so the avatar is cast per product (see the casting law in the codex). The `default`
+preset ships as placeholders (`YOUR_HEYGEN_AVATAR_ID` / `YOUR_HEYGEN_VOICE_ID`) — 填入你自己的头像/声音即可 —
 but a beauty product may want a relatable young woman, a dev tool a techy presenter, etc. Pick
 from HeyGen's stock library (`heygen_submit.py list-avatars`) or any custom/photo avatar.
 
