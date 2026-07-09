@@ -24,15 +24,16 @@ API = "https://api.heygen.com"
 # 选角是 UGC 命根: 创作者要像目标客户。头像不锁死,按产品受众选。
 # PRESETS 只是常用起点;真正选角走 `list-avatars`/`list-voices` 挑库存,
 # 或传 --avatar-id/--voice-id 用任意头像。两种 character 类型都支持:
-#   talking_photo — 照片/克隆头像 (如 Nora)
+#   talking_photo — 照片/克隆头像
 #   avatar        — HeyGen 库存数字人 (character.type=avatar)
 # ------------------------------------------------------------
 PRESETS = {
     # name: (avatar_id, voice_id, avatar_type)
-    "nora": ("a50fd58c2f8f4eea9529566b93693e84",
-             "e0f4221f3a1a4a1bae1f54fc4a9c23be", "talking_photo"),  # Nora 本人+克隆声
+    # 占位符 — 换成你自己的照片/克隆头像+配套声音, 或每次传 --avatar-id/--voice-id
+    "default": ("YOUR_HEYGEN_AVATAR_ID",
+                "YOUR_HEYGEN_VOICE_ID", "talking_photo"),
 }
-DEFAULT_PRESET = "nora"
+DEFAULT_PRESET = "default"
 
 
 def _key():
@@ -153,6 +154,9 @@ def main():
     avatar_id = a.avatar_id or p_avatar
     voice_id = a.voice_id or p_voice
     avatar_type = a.avatar_type or (p_type if not a.avatar_id else "avatar")
+    if avatar_id.startswith("YOUR_") or voice_id.startswith("YOUR_"):
+        sys.exit("[heygen] preset 还是占位符 — 传 --avatar-id/--voice-id, 或编辑 PRESETS "
+                 "填入你自己的 HeyGen 头像/声音 ID (用 list-avatars / list-voices 浏览)")
 
     script = a.script
     if a.script_file:
