@@ -1,0 +1,30 @@
+# Secrets
+.env
+.env.local
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+
+# Node
+node_modules/
+
+# OS junk
+.DS_Store
+
+# Working state — real client jobs and raw renders live here locally.
+# Everything under jobs/ and 成片/ is per-run scratch (screenshots, raw
+# captures, intermediate cuts, voice/avatar renders); it is NOT meant to
+# ship in the public skill. Curated demo clips live in demo/ instead.
+jobs/
+成片/
+_gen_all.json
+
+# Misc local caches
+tmp/
+*.log
